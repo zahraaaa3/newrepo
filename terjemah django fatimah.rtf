@@ -1,0 +1,506 @@
+{\rtf1\fbidis\ansi\ansicpg1252\deff0\nouicompat\deflang1033{\fonttbl{\f0\fnil\fcharset0 Calibri;}{\f1\fnil\fcharset1 Segoe UI Symbol;}{\f2\fnil\fcharset1 Segoe UI Emoji;}{\f3\fnil Calibri;}{\f4\fnil\fcharset1 Segoe UI Symbol;}}
+{\colortbl ;\red0\green0\blue255;}
+{\*\generator Riched20 10.0.19041}\viewkind4\uc1 
+\pard\sa200\sl276\slmult1\f0\fs22\lang9 Tentu! Berikut terjemahan lengkap ke **Bahasa Indonesia** dari bagian yang kamu kirim dan penjelasannya \f1\u-10179?\u-9145?\f0\par
+\par
+---\par
+\par
+### \f2\u-10179?\u-8764?\u-497?\f3  \f0 **2.2.2 Menyiapkan Basis Data**\par
+\par
+Langkah ini **opsional**, hanya perlu dilakukan jika kamu ingin menggunakan mesin basis data besar seperti **PostgreSQL**, **MariaDB**, **MySQL**, atau **Oracle**.\par
+\par
+Secara bawaan, Django sudah bisa berjalan dengan **SQLite**, yang sudah termasuk dalam Python.\par
+\par
+Kalau kamu ingin menggunakan basis data lain:\par
+\par
+* **PostgreSQL** (disarankan untuk produksi):\par
+\par
+  ```bash\par
+  sudo apt install postgresql postgresql-contrib\par
+  ```\par
+* **MySQL / MariaDB**:\par
+\par
+  ```bash\par
+  sudo apt install mariadb-server\par
+  ```\par
+* **Oracle atau lainnya**: ikuti panduan dari penyedia basis data tersebut.\par
+\par
+Kamu nanti akan mengatur koneksi database di file `settings.py`.\par
+\par
+---\par
+\par
+### \f2\u-10178?\u-8727?\f3  \f0 **2.2.3 Menginstal Django**\par
+\par
+Ada **tiga cara** untuk menginstal Django:\par
+\par
+1. **Menginstal rilis resmi (disarankan):**\par
+\par
+   ```bash\par
+   pip install django\par
+   ```\par
+\par
+2. **Menggunakan paket bawaan sistem operasi (tidak umum):**\par
+\par
+   ```bash\par
+   sudo apt install python3-django\par
+   ```\par
+\par
+3. **Menginstal versi pengembangan terbaru (untuk pengguna tingkat lanjut):**\par
+\par
+   ```bash\par
+   pip install git+https://github.com/django/django.git@main\par
+   ```\par
+\par
+\f1\u-10179?\u-9000?\f3  \f0 **Catatan:** Selalu periksa dokumentasi resmi Django yang sesuai dengan versi yang kamu gunakan di [{{\field{\*\fldinst{HYPERLINK https://docs.djangoproject.com/](https://docs.djangoproject.com/) }}{\fldrslt{https://docs.djangoproject.com/](https://docs.djangoproject.com/)\ul0\cf0}}}}\f0\fs22 .\par
+\par
+---\par
+\par
+### \f4\u9989?\f3  \f0 **2.2.4 Memverifikasi Instalasi**\par
+\par
+Untuk memastikan Django sudah bisa digunakan oleh Python, buka terminal dan jalankan:\par
+\par
+```bash\par
+python\par
+```\par
+\par
+Kemudian di dalam Python shell ketik:\par
+\par
+```python\par
+import django\par
+print(django.get_version())\par
+```\par
+\par
+Jika berhasil, akan muncul seperti ini:\par
+\par
+```\par
+5.2\par
+```\par
+\par
+Jika muncul versi lain, tidak masalah \f3\emdash  berarti kamu memiliki versi Django yang berbeda.\par
+\par
+---\par
+\par
+### \f1\u-10180?\u-8311?\f3  \f0 **2.2.5 Selesai!**\par
+\par
+Itu saja! Django sudah terinstal dan siap digunakan.\par
+\par
+Langkah selanjutnya adalah melanjutkan ke bagian **2.3 Menulis Aplikasi Django Pertama Kamu**, biasanya dimulai dengan:\par
+\par
+```bash\par
+django-admin startproject mysite\par
+```\par
+\par
+Lalu jalankan server pengembangan:\par
+\par
+```bash\par
+python manage.py runserver\par
+```\par
+\par
+---\par
+Tentu! Berikut terjemahan bagian dokumentasi Django yang kamu berikan, dijelaskan dalam bahasa Indonesia agar mudah dipahami \f1\u-10179?\u-9145?\f0\par
+\par
+---\par
+\par
+### **Django Documentation, Rilis 5.2.8.dev20251031124732**\par
+\par
+Proyek yang akan dibuat dalam tutorial ini memiliki dua bagian utama:\par
+\par
+* **Situs publik** yang memungkinkan orang melihat polling dan memberikan suara.\par
+* **Situs admin** yang memungkinkan kamu menambahkan, mengubah, dan menghapus polling.\par
+\par
+---\par
+\par
+### **Memeriksa apakah Django sudah terinstal**\par
+\par
+Kita menganggap bahwa kamu sudah menginstal Django.\par
+Untuk memastikan Django sudah terinstal dan melihat versinya, jalankan perintah berikut di terminal (tanda `$` menunjukkan prompt shell):\par
+\par
+```bash\par
+$ python -m django --version\par
+```\par
+\par
+Jika Django sudah terinstal, kamu akan melihat versi Django yang terpasang.\par
+Jika belum terinstal, kamu akan mendapatkan pesan kesalahan seperti:\par
+\par
+```\par
+No module named django\par
+```\par
+\par
+---\par
+\par
+### **Versi Django dan Python**\par
+\par
+Tutorial ini ditulis untuk **Django versi 5.2**, yang mendukung **Python 3.10 dan versi lebih baru**.\par
+\par
+Jika versi Django kamu berbeda, kamu bisa:\par
+\par
+* Menggunakan *version switcher* (pemilih versi) di pojok kanan bawah halaman dokumentasi untuk membuka tutorial sesuai versi kamu,\par
+  **atau**\par
+* Memperbarui Django ke versi terbaru.\par
+\par
+Jika kamu menggunakan versi Python yang lebih lama, lihat bagian **\f3\ldblquote\f0 What Python version can I use with Django?\f3\rdblquote\f0 ** di dokumentasi untuk menemukan versi Django yang cocok.\par
+\par
+---\par
+\par
+### **\f1\u-10179?\u-9055?\f3  \f0 Tempat Mendapat Bantuan**\par
+\par
+Jika kamu mengalami kesulitan saat mengikuti tutorial ini, buka bagian **\f3\ldblquote\f0 Getting Help\f3\rdblquote\f0 ** di bagian **FAQ** dokumentasi Django.\par
+\par
+---\par
+\par
+## **2.3.1 Membuat Proyek**\par
+\par
+Jika ini pertama kalinya kamu menggunakan Django, kamu perlu melakukan beberapa langkah awal.\par
+Langkah ini bertujuan untuk **menghasilkan kode otomatis** yang membentuk **sebuah proyek Django** \f3\emdash  yaitu kumpulan pengaturan untuk satu instance Django, termasuk:\par
+\par
+* konfigurasi database,\par
+* opsi khusus Django, dan\par
+* pengaturan khusus aplikasi.\par
+\par
+---\par
+\par
+### **Langkah-langkah Membuat Proyek:**\par
+\par
+1. **Masuk ke direktori tempat kamu ingin menyimpan kode.**\par
+   Lalu buat folder baru bernama `djangotutorial`.\par
+   (Nama folder ini bebas, Django tidak tergantung pada namanya.)\par
+\par
+   Jalankan:\par
+\par
+   ```bash\par
+   $ mkdir djangotutorial\par
+   ```\par
+\par
+2. **Jalankan perintah untuk membuat proyek Django baru:**\par
+\par
+   ```bash\par
+   $ django-admin startproject mysite djangotutorial\par
+   ```\par
+\par
+   Perintah ini akan membuat proyek bernama **mysite** di dalam folder **djangotutorial**.\par
+\f0\lang1033 Tentu! \f1\u-10179?\u-8694?\f3  \f0 Berikut terjemahan bagian dokumentasi yang kamu berikan, dengan penjelasan agar mudah dipahami \f1\u-10179?\u-9145?\f0\par
+\par
+---\par
+\par
+Setelah kamu menjalankan perintah:\par
+\par
+```bash\par
+django-admin startproject mysite djangotutorial\par
+```\par
+\par
+Django akan membuat struktur folder seperti ini:\par
+\par
+```\par
+djangotutorial/\par
+    manage.py\par
+    mysite/\par
+        __init__.py\par
+        settings.py\par
+        urls.py\par
+        asgi.py\par
+        wsgi.py\par
+```\par
+\par
+---\par
+\par
+### **Penjelasan setiap file dan folder**\par
+\par
+* **`manage.py`**\par
+  Sebuah utilitas baris perintah (command-line utility) yang memungkinkan kamu berinteraksi dengan proyek Django dalam berbagai cara.\par
+  Misalnya, kamu bisa menjalankan server, membuat aplikasi baru, atau menjalankan migrasi database.\par
+  Kamu bisa membaca detailnya di bagian dokumentasi *\f3\ldblquote\f0 django-admin and manage.py\f3\rdblquote\f0 *.\par
+\par
+---\par
+\par
+* **`mysite/`**\par
+  Folder ini adalah **paket Python utama** untuk proyekmu.\par
+  Nama folder ini juga menjadi **nama paket Python** yang kamu gunakan untuk mengimpor modul di dalamnya (contoh: `mysite.urls`).\par
+\par
+---\par
+\par
+* **`mysite/__init__.py`**\par
+  File kosong yang memberi tahu Python bahwa folder ini harus diperlakukan sebagai **paket Python**.\par
+  Jika kamu masih baru di Python, kamu bisa membaca lebih lanjut tentang *packages* di dokumentasi resmi Python.\par
+\par
+---\par
+\par
+* **`mysite/settings.py`**\par
+  File pengaturan dan konfigurasi utama untuk proyek Django kamu.\par
+  Semua konfigurasi seperti database, aplikasi yang terpasang, bahasa, zona waktu, dan lainnya diatur di sini.\par
+  Dokumentasi *\f3\ldblquote\f0 Django settings\f3\rdblquote\f0 * menjelaskan cara kerjanya secara mendalam.\par
+\par
+---\par
+\par
+* **`mysite/urls.py`**\par
+  File yang berisi **deklarasi URL** untuk proyek Django kamu \f3\emdash  semacam **\ldblquote tabel rute\rdblquote ** yang menghubungkan alamat web (URL) ke fungsi atau tampilan (*views*) yang sesuai.\par
+\par
+---\par
+Tentu! Berikut terjemahan bagian dokumentasi yang kamu berikan ke dalam bahasa Indonesia:\par
+\par
+---\par
+\par
+### **Menjalankan Server Pengembangan Django**\par
+\par
+Setelah menjalankan perintah:\par
+\par
+```bash\par
+python manage.py runserver\par
+```\par
+\par
+Kamu akan melihat pesan seperti ini di terminal:\par
+\par
+```\par
+System check identified no issues (0 silenced).\par
+You have unapplied migrations; your app may not work properly until they are applied.\par
+Run 'python manage.py migrate' to apply them.\par
+October 31, 2025 - 15:50:53\par
+Django version 5.2, using settings 'mysite.settings'\par
+Starting development server at {{\field{\*\fldinst{HYPERLINK http://127.0.0.1:8000/ }}{\fldrslt{http://127.0.0.1:8000/\ul0\cf0}}}}\f3\fs22\par
+Quit the server with CONTROL-C.\par
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.\par
+```\par
+\par
+---\par
+\par
+### **Penjelasan tiap bagian**\par
+\par
+* **\ldblquote System check identified no issues\rdblquote **\par
+  Django memeriksa proyek dan tidak menemukan masalah konfigurasi.\par
+\par
+* **\ldblquote You have unapplied migrations\rdblquote **\par
+  Artinya ada perubahan database yang belum diterapkan.\par
+  Kamu bisa menjalankan:\par
+\par
+  ```bash\par
+  python manage.py migrate\par
+  ```\par
+\par
+  nanti untuk memperbarui database.\par
+\par
+* **`Starting development server at {{\field{\*\fldinst{HYPERLINK http://127.0.0.1:8000/`** }}{\fldrslt{http://127.0.0.1:8000/`**\ul0\cf0}}}}\f3\fs22\par
+  Ini menandakan server pengembangan sudah aktif.\par
+  Buka alamat itu di browser untuk melihat hasilnya.\par
+\par
+---\par
+\par
+### **Catatan Penting**\par
+\par
+> Abaikan dulu peringatan tentang *unapplied migrations* \emdash  kita akan mengurus database nanti.\par
+\par
+Sekarang buka browser dan kunjungi:\par
+\par
+```\par
+{{\field{\*\fldinst{HYPERLINK http://127.0.0.1:8000/ }}{\fldrslt{http://127.0.0.1:8000/\ul0\cf0}}}}\f3\fs22\par
+```\par
+\par
+Kamu akan melihat halaman **\ldblquote Congratulations!\rdblquote ** dengan gambar roket lepas landas \f1\u-10179?\u-8576?\f0\par
+Ini artinya server Django sudah berjalan dengan benar!\par
+\par
+---\par
+\par
+### **Tentang Server Pengembangan**\par
+\par
+Server ini disebut **development server**, yaitu server ringan yang ditulis sepenuhnya dengan Python.\par
+Django menyertakannya agar kamu bisa mengembangkan aplikasi dengan cepat, **tanpa harus mengatur server produksi** seperti Apache atau Nginx.\par
+\par
+> \f2\u9888?\u-497?\f3  \f0 Jangan gunakan server ini untuk situs sebenarnya (*production*).\par
+> Untuk produksi, gunakan **WSGI atau ASGI server**.\par
+> Panduan lengkap: [{{\field{\*\fldinst{HYPERLINK https://docs.djangoproject.com/en/5.2/howto/deployment/](https://docs.djangoproject.com/en/5.2/howto/deployment/) }}{\fldrslt{https://docs.djangoproject.com/en/5.2/howto/deployment/](https://docs.djangoproject.com/en/5.2/howto/deployment/)\ul0\cf0}}}}\f0\fs22  Tentu! Berikut terjemahan lanjutan bagian dokumentasi yang kamu berikan:\par
+\par
+---\par
+\par
+### **Tentang Penggunaan Server Pengembangan**\par
+\par
+Server pengembangan **tidak dimaksudkan untuk digunakan di lingkungan produksi**.\par
+Server ini hanya untuk **pengembangan aplikasi**.\par
+\par
+> Kita membuat *framework* web, bukan *web server*.\par
+\par
+Jika ingin menjalankan situs di **port yang berbeda**, lihat referensi perintah `runserver`.\par
+\par
+---\par
+\par
+### **Pemulihan Otomatis (*Automatic Reloading*) di runserver**\par
+\par
+Server pengembangan secara otomatis **memuat ulang kode Python** untuk setiap permintaan (*request*) yang masuk jika diperlukan.\par
+Artinya, **tidak perlu menghentikan server setiap kali kode diubah**.\par
+\par
+Namun, beberapa tindakan seperti **menambahkan file baru** tidak memicu pemuatan ulang otomatis, sehingga dalam kasus ini **kamu harus memulai ulang server** secara manual.\par
+\par
+---\par
+\par
+## **2.3.3 Membuat Aplikasi Polls**\par
+\par
+Sekarang lingkunganmu \f3\emdash  sebuah **\ldblquote project\rdblquote ** \emdash  sudah siap, kamu bisa mulai membuat aplikasi.\par
+\par
+Setiap aplikasi Django terdiri dari **paket Python** yang mengikuti konvensi tertentu.\par
+Django menyediakan **utilitas otomatis** untuk membuat **struktur direktori dasar aplikasi**, sehingga kamu bisa **fokus menulis kode** tanpa harus membuat folder secara manual.\par
+\par
+---\par
+\par
+Kalau kamu mau, aku bisa lanjutkan menerjemahkan **cara membuat aplikasi `polls` dengan `startapp`** bTentu! Berikut terjemahan bagian dokumentasi yang kamu berikan ke dalam bahasa Indonesia, dengan penjelasan agar lebih mudah dipahami \f1\u-10179?\u-9145?\f0\par
+\par
+---\par
+\par
+## **Proyek vs. Aplikasi**\par
+\par
+Apa perbedaan antara **project** dan **app**?\par
+\par
+* **App** adalah aplikasi web yang melakukan sesuatu \f3\emdash  misalnya: sistem blog, basis data catatan publik, atau aplikasi polling kecil.\par
+* **Project** adalah kumpulan **konfigurasi dan aplikasi** untuk sebuah situs web tertentu.\par
+\par
+Beberapa hal penting:\par
+\par
+* Satu project dapat berisi **beberapa apps**.\par
+* Satu app bisa digunakan di **beberapa projects**.\par
+* Apps dapat ditempatkan di mana saja dalam **Python path**.\par
+\par
+Dalam tutorial ini, kita akan membuat **aplikasi polls** di dalam folder `djangotutorial`.\par
+\par
+---\par
+\par
+### **Membuat Aplikasi Polls**\par
+\par
+Pastikan kamu berada di direktori yang sama dengan **manage.py**, lalu jalankan perintah:\par
+\par
+```bash\par
+$ python manage.py startapp polls\par
+```\par
+\par
+Perintah ini akan membuat folder `polls` dengan struktur sebagai berikut:\par
+\par
+```\par
+polls/\par
+    __init__.py\par
+    admin.py\par
+    apps.py\par
+    migrations/\par
+        __init__.py\par
+    models.py\par
+    tests.py\par
+    views.py\par
+```\par
+\par
+Folder ini adalah tempat aplikasi polling akan ditempatkan.\par
+\par
+---\par
+\par
+## **2.3.4 Menulis View Pertama**\par
+\par
+Sekarang kita akan membuat **view** pertama.\par
+\par
+1. Buka file `polls/views.py`\par
+2. Masukkan kode Python berikut:\par
+\par
+```python\par
+from django.http import HttpResponse\par
+\par
+def index(request):\par
+    return HttpResponse("Hello, world. You're at the polls index.")\par
+```\par
+\par
+Ini adalah **view paling sederhana** yang bisa dibuat di Django.\par
+\par
+---\par
+\par
+### **Menyambungkan View ke URL**\par
+\par
+Agar view ini bisa diakses melalui browser, kita perlu **memetakan view ke URL**.\par
+Untuk itu, kita harus membuat **URL configuration** atau sering disebut **URLconf**.\par
+\par
+* URLconf adalah **file Python bernama `urls.py`** di setiap aplikasi Django.\par
+* Untuk aplikasi `polls`, buat file baru `polls/urls.py` dan masukkan konfigurasi URL yang akan menghubungkan view `index` ke alamat web tertentu.\par
+\par
+---\par
+\par
+Kalau mau, aku bisa lanjutkan menerjemahkan **cTentu! Berikut terjemahan bagian dokumentasi yang kamu berikan ke dalam bahasa Indonesia:\par
+\par
+---\par
+\par
+### **Membuat polls/urls.py**\par
+\par
+Isi file `polls/urls.py`:\par
+\par
+```python\par
+from django.urls import path\par
+from . import views\par
+\par
+urlpatterns = [\par
+    path("", views.index, name="index"),\par
+]\par
+```\par
+\par
+Setelah ini, struktur folder aplikasi `polls` akan terlihat seperti ini:\par
+\par
+```\par
+polls/\par
+    __init__.py\par
+    admin.py\par
+    apps.py\par
+    migrations/\par
+        __init__.py\par
+    models.py\par
+    tests.py\par
+    urls.py\par
+    views.py\par
+```\par
+\par
+---\par
+\par
+### **Menghubungkan URL App ke Project**\par
+\par
+Langkah selanjutnya adalah **mengonfigurasi URL root** pada project `mysite` agar menyertakan URLconf dari `polls.urls`.\par
+\par
+1. Buka file `mysite/urls.py`\par
+2. Tambahkan import `include` dari `django.urls`\par
+3. Masukkan `include()` ke daftar `urlpatterns` sehingga menjadi seperti ini:\par
+\par
+```python\par
+from django.contrib import admin\par
+from django.urls import include, path\par
+\par
+urlpatterns = [\par
+    path("polls/", include("polls.urls")),\par
+    path("admin/", admin.site.urls),\par
+]\par
+```\par
+\par
+---\par
+\par
+### **Penjelasan**\par
+\par
+* Fungsi `path()` **minimal membutuhkan dua argumen**: `route` dan `view`.\par
+* Fungsi `include()` digunakan untuk **merujuk ke URLconf lain**.\par
+\par
+Saat Django menemukan `include()`, ia akan:\par
+\par
+1. Memotong bagian URL yang sudah cocok hingga titik itu.\par
+2. Mengirimkan sisa URL ke URLconf yang disertakan untuk diproses lebih lanjut.\par
+\par
+---\par
+\par
+### **Ide di balik include()**\par
+\par
+`include()` membuat URL menjadi **mudah dipasang dan dipindahkan**.\par
+Karena app `polls` memiliki URLconf sendiri (`polls/urls.py`), URL-nya bisa diletakkan di:\par
+\par
+* `/polls/`\par
+* `/fun_polls/`\par
+* `/content/polls/`\par
+\par
+dan sebagainya, **tanpa mengubah URLconf di app**.\par
+\par
+---\par
+\par
+Kalau mau, aku bisa lanjutkan menerjemahkan **cara menjalankan server dan mengakses halaman polls di browser** supaya semuanya bisa dicoba langsung.\par
+\par
+Apakah mau aku lanjutkan?ara membuat `polls/urls.py` dan menyambungkannya ke project** supaya view bisa diakses di browser.\par
+\par
+Apakah mau aku lanjutkan ke bagian itu?eserta penjelasan tiap folder dan file di dalamnya.\par
+\par
+\par
+\f0\par
+\par
+---\lang9\par
+}
+ 
